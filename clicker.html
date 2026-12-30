@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Ultimate Clicker</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#171f38;
+  --panel2:#222d4d;
+  --gold:#ffd166;
+  --blue:#36d9ff;
+  --green:#4ade80;
+  --text:#f1f5ff;
+  --dim:#a5b2d0;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:system-ui,Arial,sans-serif;
+  background:
+    radial-gradient(circle at top,#283765,#0b1020 65%);
+}
+
+.wrap {
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+header {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+h1 {
+  color:var(--gold);
+  text-shadow:0 0 15px #ffd16677;
+}
+
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.stat {
+  background:var(--panel);
+  border:1px solid #ffffff18;
+  padding:10px 15px;
+  border-radius:12px;
+}
+
+.stat b {
+  display:block;
+  font-size:20px;
+  color:var(--gold);
+}
+
+.stat span {
+  font-size:11px;
+  color:var(--dim);
+}
+
+main {
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:18px;
+  margin-top:20px;
+}
+
+.panel {
+  background:var(--panel);
+  padding:20px;
+  border:1px solid #ffffff15;
+  border-radius:18px;
+}
+
+.clickzone {
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+#big {
+  width:min(250px,65vw);
+  aspect-ratio:1;
+  border:none;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,
+    #fff2b5,#ffd166 55%,#b87913);
+  color:#402600;
+  font-size:28px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 12px 0 #966411,0 20px 45px #0008;
+  transition:transform .08s;
+}
+
+#big:active {
+  transform:translateY(8px) scale(.97);
+}
+
+#big:hover {
+  filter:brightness(1.12);
+}
+
+#banner {
+  color:var(--green);
+  font-weight:bold;
+  min-height:25px;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:14px;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.tab,.amount,.mini {
+  border:1px solid #ffffff20;
+  border-radius:9px;
+  padding:9px 12px;
+  color:var(--text);
+  background:var(--panel2);
+}
+
+.tab.active,.amount.active {
+  background:var(--gold);
+  color:#251900;
+  font-weight:bold;
+}
+
+#shop {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  max-height:470px;
+  overflow:auto;
+}
+
+.item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ffffff12;
+  background:var(--panel2);
+  color:var(--text);
+}
+
+.item:hover:not(:disabled) {
+  background:#35456d;
+}
+
+.item:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.icon {
+  font-size:27px;
+}
+
+.itemBody {
+  flex:1;
+  min-width:0;
+}
+
+.desc,.owned {
+  font-size:12px;
+  color:var(--dim);
+}
+
+.cost {
+  color:var(--gold);
+  font-weight:bold;
+  text-align:right;
+}
+
+#message {
+  color:var(--gold);
+  min-height:25px;
+}
+
+.float {
+  position:fixed;
+  pointer-events:none;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:20px;
+  z-index:100;
+  animation:rise .9s forwards;
+}
+
+@keyframes rise {
+  to {
+    transform:translateY(-75px);
+    opacity:0;
+  }
+}
+
+#orb {
+  position:fixed;
+  display:none;
+  width:75px;
+  height:75px;
+  border:none;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,
+    white,#ffd166 50%,#ff7800);
+  box-shadow:0 0 35px #ffb700;
+  font-size:32px;
+  z-index:20;
+  animation:pulse .7s infinite alternate;
+}
+
+@keyframes pulse {
+  to { transform:scale(1.15); }
+}
+
+.achievement {
+  background:var(--panel2);
+  padding:12px;
+  margin:7px 0;
+  border-radius:10px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.locked { opacity:.4; }
+
+footer {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:15px;
+}
+
+.mini {
+  font-size:12px;
+}
+
+.prestige {
+  border:1px solid #b78aff;
+  background:#39245e;
+  color:white;
+  padding:14px;
+  border-radius:12px;
+  width:100%;
+}
+
+.empty {
+  color:var(--dim);
+  padding:25px;
+  text-align:center;
+}
+
+@media(max-width:750px) {
+  main { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <h1>⚡ ULTIMATE CLICKER</h1>
+
+  <div class="stats">
+    <div class="stat">
+      <b id="points">0</b>
+      <span>POINTS</span>
+    </div>
+
+    <div class="stat">
+      <b id="rate">0</b>
+      <span>POINTS / SEC</span>
+    </div>
+
+    <div class="stat">
+      <b id="perclick">1</b>
+      <span>PER CLICK</span>
+    </div>
+
+    <div class="stat">
+      <b id="prestigeCount">0</b>
+      <span>PRESTIGE</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="panel clickzone">
+
+  <h2>💰 Point Generator</h2>
+
+  <div id="banner">Welcome to Ultimate Clicker!</div>
+
+  <button id="big">CLICK!</button>
+
+  <p>Click to earn points.</p>
+  <p>Or press SPACE on your keyboard.</p>
+
+  <div id="message">Start clicking!</div>
+
+  <button class="prestige" id="prestigeBtn">
+    🌟 PRESTIGE
+    <br>
+    <small id="prestigeInfo">
+      Unlock at 1 million lifetime points
+    </small>
+  </button>
+
+</section>
+
+<section class="panel">
+
+  <div class="tabs">
+
+    <button class="tab active" data-tab="buildings">
+      🏭 Generators
+    </button>
+
+    <button class="tab" data-tab="upgrades">
+      🚀 Upgrades
+    </button>
+
+    <button class="tab" data-tab="achievements">
+      🏆 Achievements
+    </button>
+
+    <button class="amount active" data-amount="1">×1</button>
+    <button class="amount" data-amount="10">×10</button>
+    <button class="amount" data-amount="max">MAX</button>
+
+  </div>
+
+  <div id="shop"></div>
+
+  <footer>
+    <button class="mini" id="saveBtn">💾 Save</button>
+    <button class="mini" id="soundBtn">🔊 Sound ON</button>
+    <button class="mini" id="resetBtn">🗑️ Reset</button>
+  </footer>
+
+</section>
+
+</main>
+</div>
+
+<button id="orb" title="Click for a surprise!">⭐</button>
+
+<script>
+"use strict";
+
+// =============================
+// GAME DATA
+// =============================
+
+const BUILDINGS = [
+  {id:"cursor",name:"Auto Clicker",icon:"👆",
+   base:15,cps:0.1,desc:"Clicks automatically."},
+
+  {id:"miner",name:"Miner",icon:"⛏️",
+   base:120,cps:1,desc:"Mines points."},
+
+  {id:"factory",name:"Factory",icon:"🏭",
+   base:1300,cps:8,desc:"Produces points."},
+
+  {id:"bank",name:"Bank",icon:"🏦",
+   base:12000,cps:47,desc:"Generates wealth."},
+
+  {id:"lab",name:"Research Lab",icon:"🔬",
+   base:130000,cps:260,desc:"Researches points."},
+
+  {id:"portal",name:"Portal",icon:"🌀",
+   base:1400000,cps:1400,desc:"Imports points."},
+
+  {id:"time",name:"Time Machine",icon:"⏳",
+   base:20000000,cps:7800,desc:"Collects future points."},
+
+  {id:"galaxy",name:"Galaxy",icon:"🌌",
+   base:500000000,cps:50000,desc:"Harnesses the stars."}
+];
+
+const UPGRADES = [
+  {id:"u1",name:"Strong Fingers",icon:"💪",
+   cost:500,desc:"Double clicking power.",
+   type:"click",value:2},
+
+  {id:"u2",name:"Super Fingers",icon:"🦾",
+   cost:25000,desc:"Double clicking power.",
+   type:"click",value:2},
+
+  {id:"u3",name:"Mega Click",icon:"⚡",
+   cost:100000,desc:"Double clicking power.",
+   type:"click",value:2},
+
+  {id:"u4",name:"Global Boost",icon:"✨",
+   cost:100000,desc:"Double all generator production.",
+   type:"global",value:2},
+
+  {id:"u5",name:"Super Boost",icon:"🌟",
+   cost:5000000,desc:"Double all generator production.",
+   type:"global",value:2}
+];
+
+BUILDINGS.forEach(b => {
+  [5,25,50].forEach((n,i) => {
+    UPGRADES.push({
+      id:b.id+"_upgrade"+i,
+      name:b.name+" Upgrade "+(i+1),
+      icon:b.icon,
+      cost:b.base*[100,10000,1000000][i],
+      desc:"Double "+b.name+" production.",
+      type:"building",
+      target:b.id,
+      value:2,
+      required:n
+    });
+  });
+});
+
+const ACHIEVEMENTS = [
+  {name:"First Click",icon:"👆",check:s=>s.clicks>=1},
+  {name:"Getting Started",icon:"⭐",check:s=>s.totalEarned>=100},
+  {name:"Point Collector",icon:"💰",check:s=>s.totalEarned>=10000},
+  {name:"Millionaire",icon:"💎",check:s=>s.totalEarned>=1000000},
+  {name:"Click Master",icon:"🔥",check:s=>s.clicks>=1000},
+  {name:"Factory Owner",icon:"🏭",check:s=>s.buildings.factory>=10},
+  {name:"Space Explorer",icon:"🚀",check:s=>s.buildings.portal>=1},
+  {name:"Prestige Master",icon:"👑",check:s=>s.prestige>=1}
+];
+
+const SAVE_KEY = "ultimate_clicker_v2";
+
+// =============================
+// GAME STATE
+// =============================
+
+function freshState() {
+  return {
+    points:0,
+    totalEarned:0,
+    clicks:0,
+    buildings:{},
+    upgrades:{},
+    prestige:0,
+    achievements:{},
+    lastSave:Date.now()
+  };
+}
+
+let state = freshState();
+
+let buyAmount = 1;
+let activeTab = "buildings";
+let soundOn = true;
+let frenzyEnd = 0;
+let lastTime = Date.now();
+
+const el = id => document.getElementById(id);
+
+function owned(id) {
+  return state.buildings[id] || 0;
+}
+
+function globalMult() {
+  let m = Math.pow(2,state.prestige);
+  for(const id in state.upgrades) {
+    const u = UPGRADES.find(x=>x.id===id);
+    if(u && u.type==="global") m *= u.value;
+  }
+  return m;
+}
+
+function buildingMult(id) {
+  let m=1;
+  for(const uid in state.upgrades) {
+    const u=UPGRADES.find(x=>x.id===uid);
+    if(u && u.type==="building" && u.target===id) {
+      m*=u.value;
+    }
+  }
+  return m;
+}
+
+function cps() {
+  let result=0;
+  BUILDINGS.forEach(b=>{
+    result+=owned(b.id)*b.cps*buildingMult(b.id);
+  });
+  return result*globalMult()*(Date.now()<frenzyEnd?7:1);
+}
+
+function perClick() {
+  let result=globalMult();
+
+  for(const id in state.upgrades) {
+    const u=UPGRADES.find(x=>x.id===id);
+    if(u && u.type==="click") result*=u.value;
+  }
+
+  if(Date.now()<frenzyEnd) result*=7;
+
+  return result;
+}
+
+// =============================
+// FORMATTING
+// =============================
+
+function fmt(n) {
+  if(!Number.isFinite(n)) return "∞";
+
+  if(n<1000000) {
+    return Math.floor(n).toLocaleString();
+  }
+
+  const suffix=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No"];
+  const i=Math.min(Math.floor(Math.log10(n)/3)-1,suffix.length-1);
+
+  return (n/Math.pow(1000,i+1)).toFixed(2)+suffix[i];
+}
+
+// =============================
+// SOUND
+// =============================
+
+let audio;
+
+function beep(freq=500) {
+  if(!soundOn) return;
+
+  try {
+    audio ||= new AudioContext();
+
+    const oscillator=audio.createOscillator();
+    const gain=audio.createGain();
+
+    oscillator.frequency.value=freq;
+    gain.gain.value=0.04;
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,audio.currentTime+0.12
+    );
+    oscillator.stop(audio.currentTime+0.12);
+  } catch(e) {}
+}
+
+// =============================
+// EARNING
+// =============================
+
+function earn(amount) {
+  if(!Number.isFinite(amount) || amount<=0) return;
+
+  state.points+=amount;
+  state.totalEarned+=amount;
+}
+
+function floatText(x,y,text) {
+  const node=document.createElement("div");
+  node.className="float";
+  node.textContent=text;
+
+  node.style.left=x+"px";
+  node.style.top=y+"px";
+
+  document.body.appendChild(node);
+  setTimeout(()=>node.remove(),900);
+}
+
+function clickGame(x,y) {
+  let amount=perClick();
+  const critical=Math.random()<0.05;
+
+  if(critical) amount*=10;
+
+  earn(amount);
+  state.clicks++;
+
+  floatText(
+    x??innerWidth/2,
+    y??innerHeight/2,
+    (critical?"💥 CRITICAL! ":"+")+fmt(amount)
+  );
+
+  el("message").textContent=critical?
+    "CRITICAL CLICK! 10X BONUS!":
+    "Nice click!";
+
+  beep(critical?900:500);
+
+  checkAchievements();
+}
+
+// =============================
+// BUYING
+// =============================
+
+const GROWTH=1.15;
+
+function costOf(b,n) {
+  const o=owned(b.id);
+  return b.base*Math.pow(GROWTH,o)*
+    (Math.pow(GROWTH,n)-1)/(GROWTH-1);
+}
+
+function maxAffordable(b) {
+  const v=state.points*(GROWTH-1)/
+    (b.base*Math.pow(GROWTH,owned(b.id)))+1;
+
+  if(v<=1) return 0;
+
+  return Math.max(0,Math.floor(Math.log(v)/Math.log(GROWTH)));
+}
+
+function wanted(b) {
+  return buyAmount==="max"?maxAffordable(b):buyAmount;
+}
+
+function buy(id) {
+  const b=BUILDINGS.find(x=>x.id===id);
+  const n=wanted(b);
+
+  if(n<1) return;
+
+  const cost=costOf(b,n);
+
+  if(state.points+0.000001<cost) return;
+
+  state.points-=cost;
+  state.buildings[id]=owned(id)+n;
+
+  beep(650);
+  renderShop();
+  checkAchievements();
+}
+
+function buyUpgrade(id) {
+  const u=UPGRADES.find(x=>x.id===id);
+
+  if(state.upgrades[id]) return;
+  if(state.points<u.cost) return;
+
+  if(u.required && owned(u.target)<u.required) return;
+
+  state.points-=u.cost;
+  state.upgrades[id]=true;
+
+  beep(800);
+  renderShop();
+}
+
+// =============================
+// SHOP
+// =============================
+
+function buildShop() {
+  const shop=el("shop");
+  shop.innerHTML="";
+
+  if(activeTab==="buildings") {
+    BUILDINGS.forEach(b=>{
+      const n=wanted(b);
+      const cost=n?costOf(b,n):Infinity;
+
+      const btn=document.createElement("button");
+      btn.className="item";
+
+      btn.innerHTML=`
+        <div class="icon">${b.icon}</div>
+        <div class="itemBody">
+          <b>${b.name}</b>
+          <div class="desc">${b.desc}</div>
+          <div class="owned" id="own_${b.id}"></div>
+        </div>
+        <div class="cost" id="cost_${b.id}"></div>
+      `;
+
+      btn.onclick=()=>buy(b.id);
+      shop.appendChild(btn);
+
+      btn.id="buy_"+b.id;
+    });
+  }
+
+  if(activeTab==="upgrades") {
+    const available=UPGRADES.filter(u=>!state.upgrades[u.id]);
+
+    available.sort((a,b)=>a.cost-b.cost);
+
+    if(!available.length) {
+      shop.innerHTML='<div class="empty">All upgrades purchased! 🎉</div>';
+    }
+
+    available.forEach(u=>{
+      const btn=document.createElement("button");
+      btn.className="item";
+
+      btn.innerHTML=`
+        <div class="icon">${u.icon}</div>
+        <div class="itemBody">
+          <b>${u.name}</b>
+          <div class="desc">${u.desc}</div>
+        </div>
+        <div class="cost">${fmt(u.cost)}</div>
+      `;
+
+      btn.disabled=state.points<u.cost ||
+        (u.required && owned(u.target)<u.required);
+
+      btn.onclick=()=>buyUpgrade(u.id);
+      shop.appendChild(btn);
+    });
+  }
+
+  if(activeTab==="achievements") {
+    ACHIEVEMENTS.forEach((a,i)=>{
+      const done=!!state.achievements[i];
+
+      const div=document.createElement("div");
+      div.className="achievement"+(done?"":" locked");
+
+      div.innerHTML=`
+        <span>${a.icon} ${a.name}</span>
+        <b>${done?"🏆 UNLOCKED":"🔒 LOCKED"}</b>
+      `;
+
+      shop.appendChild(div);
+    });
+  }
+
+  renderShop();
+}
+
+function renderShop() {
+  BUILDINGS.forEach(b=>{
+    const btn=el("buy_"+b.id);
+    if(!btn) return;
+
+    const n=wanted(b);
+    const cost=n?costOf(b,n):Infinity;
+
+    btn.disabled=n<1 || state.points<cost;
+
+    el("cost_"+b.id).textContent=
+      n<1?"Cannot afford":(n>1?n+" for ":"")+fmt(cost);
+
+    el("own_"+b.id).textContent=
+      owned(b.id)+" owned · "+fmt(b.cps*buildingMult(b.id)*globalMult())+"/s each";
+  });
+
+  if(activeTab==="upgrades") {
+    document.querySelectorAll("#shop .item").forEach(btn=>{
+      const text=btn.querySelector(".cost");
+      if(text) {
+        const u=UPGRADES.find(x=>x.name===btn.querySelector("b")?.textContent);
+        if(u) btn.disabled=state.points<u.cost ||
+          (u.required && owned(u.target)<u.required);
+      }
+    });
+  }
+}
+
+// =============================
+// ACHIEVEMENTS
+// =============================
+
+function checkAchievements() {
+  ACHIEVEMENTS.forEach((a,i)=>{
+    if(!state.achievements[i] && a.check(state)) {
+      state.achievements[i]=true;
+
+      el("banner").textContent=
+        "🏆 ACHIEVEMENT UNLOCKED: "+a.name;
+
+      beep(1000);
+    }
+  });
+}
+
+// =============================
+// PRESTIGE
+// =============================
+
+function prestige() {
+  if(state.totalEarned<1000000) {
+    el("message").textContent=
+      "You need 1 million lifetime points!";
+    return;
+  }
+
+  const gain=Math.floor(Math.sqrt(state.totalEarned/1000000));
+
+  if(!confirm(
+    "Prestige for "+gain+" star(s)?\n"+
+    "Your points, generators and upgrades will reset."
+  )) return;
+
+  state.prestige+=gain;
+  state.points=0;
+  state.totalEarned=0;
+  state.clicks=0;
+  state.buildings={};
+  state.upgrades={};
+
+  el("banner").textContent=
+    "🌟 PRESTIGE COMPLETE! Permanent production bonus increased!";
+
+  buildShop();
+  save();
+}
+
+// =============================
+// BONUS ORB
+// =============================
+
+function spawnOrb() {
+  const orb=el("orb");
+
+  if(!orb) return;
+
+  orb.style.left=Math.max(10,Math.random()*(innerWidth-100))+"px";
+  orb.style.top=Math.max(10,Math.random()*(innerHeight-100))+"px";
+  orb.style.display="block";
+
+  const timeout=setTimeout(()=>{
+    orb.style.display="none";
+    scheduleOrb();
+  },10000);
+
+  orb.onclick=()=>{
+    clearTimeout(timeout);
+    orb.style.display="none";
+
+    if(Math.random()<0.5) {
+      const bonus=Math.max(100,cps()*60+perClick()*50);
+
+      earn(bonus);
+
+      el("banner").textContent=
+        "⭐ BONUS! +"+fmt(bonus)+" POINTS!";
+    } else {
+      frenzyEnd=Date.now()+20000;
+
+      el("banner").textContent=
+        "🔥 FRENZY! 7X POWER FOR 20 SECONDS!";
+    }
+
+    beep(1100);
+    scheduleOrb();
+  };
+}
+
+function scheduleOrb() {
+  setTimeout(spawnOrb,45000+Math.random()*30000);
+}
+
+// =============================
+// SAVING
+// =============================
+
+function save() {
+  state.lastSave=Date.now();
+
+  try {
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+  } catch(e) {
+    el("banner").textContent="Save unavailable in this browser.";
+  }
+}
+
+function load() {
+  try {
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw) return;
+
+    const saved=JSON.parse(raw);
+
+    if(!saved || typeof saved!=="object") return;
+
+    state=Object.assign(freshState(),saved);
+
+    state.buildings=saved.buildings||{};
+    state.upgrades=saved.upgrades||{};
+    state.achievements=saved.achievements||{};
+
+    const away=Math.min(
+      Math.max(0,(Date.now()-(saved.lastSave||Date.now()))/1000),
+      8*3600
+    );
+
+    const gained=cps()*away*0.5;
+
+    if(gained>0) {
+      earn(gained);
+      el("banner").textContent=
+        "Welcome back! You earned "+fmt(gained)+" points offline!";
+    }
+
+  } catch(e) {
+    console.warn("Save could not be loaded.",e);
+  }
+}
+
+// =============================
+// HUD
+// =============================
+
+function updateHUD() {
+  el("points").textContent=fmt(state.points);
+  el("rate").textContent=fmt(cps());
+  el("perclick").textContent=fmt(perClick());
+  el("prestigeCount").textContent=state.prestige;
+
+  const gain=Math.floor(Math.sqrt(state.totalEarned/1000000));
+
+  el("prestigeInfo").textContent=
+    state.totalEarned>=1000000?
+    "Ready! Earn "+gain+" prestige stars":
+    "Unlock at 1 million lifetime points";
+
+  el("prestigeBtn").style.opacity=
+    state.totalEarned>=1000000?1:0.65;
+
+  document.title=fmt(state.points)+" points - Ultimate Clicker";
+}
+
+// =============================
+// CONTROLS
+// =============================
+
+el("big").onclick=e=>{
+  clickGame(e.clientX,e.clientY);
+};
+
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space" &&
+     !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+
+    const r=el("big").getBoundingClientRect();
+
+    clickGame(r.left+r.width/2,r.top+r.height/2);
+  }
+});
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>
+      x.classList.remove("active")
+    );
+
+    btn.classList.add("active");
+    activeTab=btn.dataset.tab;
+
+    buildShop();
+  };
+});
+
+document.querySelectorAll(".amount").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".amount").forEach(x=>
+      x.classList.remove("active")
+    );
+
+    btn.classList.add("active");
+
+    buyAmount=btn.dataset.amount==="max"?
+      "max":Number(btn.dataset.amount);
+
+    renderShop();
+  };
+});
+
+el("prestigeBtn").onclick=prestige;
+
+el("saveBtn").onclick=()=>{
+  save();
+  el("banner").textContent="💾 Game saved!";
+};
+
+el("soundBtn").onclick=()=>{
+  soundOn=!soundOn;
+
+  el("soundBtn").textContent=
+    soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+};
+
+el("resetBtn").onclick=()=>{
+  if(confirm("Are you sure you want to erase ALL progress?")) {
+    localStorage.removeItem(SAVE_KEY);
+    location.reload();
+  }
+};
+
+// =============================
+// MAIN GAME LOOP
+// =============================
+
+function gameLoop() {
+  const now=Date.now();
+
+  const dt=Math.min((now-lastTime)/1000,1);
+  lastTime=now;
+
+  earn(cps()*dt);
+
+  updateHUD();
+
+  checkAchievements();
+
+  requestAnimationFrame(gameLoop);
+}
+
+// =============================
+// START
+// =============================
+
+load();
+buildShop();
+updateHUD();
+
+requestAnimationFrame(gameLoop);
+
+scheduleOrb();
+
+setInterval(save,10000);
+
+window.addEventListener("beforeunload",save);
+
+</script>
+
+</body>
+</html>
